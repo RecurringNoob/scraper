@@ -1,0 +1,30 @@
+# Paginated shop/catalogue -> structured product rows. No code needed:
+# point `url` at a listing page, say which links are products and which link is "next".
+# (Demo values target books.toscrape.com, a site built for scraping practice.)
+name: books
+db: data/books.db
+min_delay: 0.5
+sources:
+  - type: listing
+    url: https://books.toscrape.com/catalogue/page-1.html
+    item_selector: "article.product_pod h3 a"
+    next_selector: "li.next a"
+    max_pages: 5
+
+extractor:
+  type: css
+  required: [title]
+  fields:
+    title: "div.product_main h1"
+    price:
+      css: "p.price_color"
+      cast: float
+    in_stock:
+      css: "p.availability"
+      regex: "(In stock)"
+    rating:
+      css: "p.star-rating"
+      attr: class                 # -> "star-rating Three"
+      regex: "star-rating (\\w+)"
+    category: "ul.breadcrumb li:nth-child(3) a"
+    image: "div.item.active img@src"

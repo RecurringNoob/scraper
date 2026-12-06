@@ -1,0 +1,35 @@
+# News articles from RSS feeds  ->  full text + metadata.
+# Replaces the original scraper. Run `scrapeline check examples/news.yaml` first:
+# it tells you which feeds are alive (I could not verify live feeds when writing this).
+#
+# Dropped from the old script on purpose:
+#   * reutersagency.com feeds  - Reuters discontinued its public RSS
+#   * news.google.com feeds    - links are redirect wrappers, not the article itself
+name: news
+db: data/news.db
+user_agent: "Mozilla/5.0 (compatible; MyNewsBot/1.0; +mailto:you@example.com)"   # <- put your contact here
+min_delay: 1.0
+workers: 8
+refresh_after_days: null
+
+sources:
+  - type: rss
+    urls:
+      - https://feeds.bbci.co.uk/news/world/rss.xml
+      - https://feeds.bbci.co.uk/news/technology/rss.xml
+      - https://feeds.bbci.co.uk/news/business/rss.xml
+      - https://feeds.npr.org/1004/rss.xml
+      - https://feeds.npr.org/1019/rss.xml
+      - https://www.theguardian.com/world/rss
+      - https://www.theguardian.com/technology/rss
+      - https://www.aljazeera.com/xml/rss/all.xml
+      - https://feeds.arstechnica.com/arstechnica/index
+
+extractor:
+  type: article
+  min_chars: 300        # skip live blogs, galleries and videos with no real text
+
+exclude:
+  - "/video/"
+  - "/live/"
+  - "/gallery/"

@@ -1,0 +1,10 @@
+# Many shops, recipe sites, job boards and event pages embed schema.org JSON-LD.
+# Reading it is often more reliable than scraping the visible HTML.
+name: recipes
+db: data/recipes.db
+sources:
+  - type: urls
+    file: examples/urls.txt
+extractor:
+  type: jsonld
+  types: [Recipe]

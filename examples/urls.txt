@@ -1,0 +1,2 @@
+# one URL per line; blank lines and # comments are ignored
+https://example.com/recipes/1

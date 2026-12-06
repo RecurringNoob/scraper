@@ -1,0 +1,10 @@
+# Any site that publishes a sitemap: crawl all posts, keep only the ones you want.
+name: blog
+db: data/blog.db
+sources:
+  - type: sitemap
+    url: https://example.com/robots.txt      # follows every `Sitemap:` line (or give sitemap.xml directly)
+    include: ["/blog/\\d{4}/"]
+    max_urls: 2000
+extractor:
+  type: article
